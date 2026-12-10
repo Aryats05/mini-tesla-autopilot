@@ -1,0 +1,67 @@
+# Mini Tesla Autopilot Configuration
+
+camera:
+  width: 640
+  height: 360
+  fps: 30
+  # Camera source: "synthetic" | integer index (0) | path to video file
+  source: "synthetic"
+
+lane_detection:
+  canny_low: 60
+  canny_high: 160
+  gaussian_kernel: 5
+  roi_top_ratio: 0.56
+  roi_bottom_ratio: 0.96
+  hough_threshold: 25
+  hough_min_line_length: 25
+  hough_max_line_gap: 40
+  min_slope: 0.45
+  smoothing_alpha: 0.25
+
+object_detection:
+  # Backend: "auto" | "yolo" | "heuristic"
+  # "auto" uses ultralytics YOLO if installed & weights exist, else heuristic fallback
+  backend: "auto"
+  model_path: "models/yolov8n.pt"
+  confidence_threshold: 0.45
+  target_classes:
+    - "car"
+    - "truck"
+    - "bus"
+    - "motorcycle"
+    - "person"
+    - "bicycle"
+    - "stop sign"
+    - "traffic light"
+  focal_length_px: 520.0
+  known_vehicle_width_m: 1.85
+
+planning:
+  target_cruise_speed_mps: 18.0 # ~65 km/h
+  safe_time_gap_s: 1.8
+  min_follow_distance_m: 8.0
+  aeb_distance_m: 6.0
+  lane_width_m: 3.7
+
+control:
+  steering_pid:
+    kp: 0.65
+    ki: 0.02
+    kd: 0.14
+    output_min: -1.0
+    output_max: 1.0
+    integral_limit: 0.3
+  speed_pid:
+    kp: 0.35
+    ki: 0.05
+    kd: 0.04
+    output_min: -1.0
+    output_max: 1.0
+    integral_limit: 0.5
+  max_steer_rate_per_s: 2.5
+
+hud:
+  show_window: false
+  save_output_path: ""
+  draw_roi: false

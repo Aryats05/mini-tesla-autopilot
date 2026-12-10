@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.venv/
+venv/
+
+# Media & model weights
+models/*.pt
+models/*.onnx
+assets/*.mp4
+assets/*.avi
+outputs/
+
+# IDE
+.vscode/
+.idea/
